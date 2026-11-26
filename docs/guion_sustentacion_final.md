@@ -1,153 +1,149 @@
-# Guión y Estructura Oficial para el Video de Sustentación Final
-## Proyecto: Smart Predict — Ingeniería de Software II
+# Guión de Sustentación Final — Smart Predict (Ingeniería de Software II)
 
-> **Duración objetivo:** 8 a 10 minutos  
-> **Modalidad:** Video pregrabado (Loom / YouTube / Teams / Drive público)  
-> **Requisito obligatorio:** Participación activa y visible de los integrantes del equipo.
-
----
-
-## ⏱️ Distribución de Tiempos y Roles
-
-| Bloque | Tema | Tiempo Sugerido | Responsable / Rol Recomendado |
-| :--- | :--- | :---: | :--- |
-| **Bloque 1** | Introducción, Arquitectura y Alcance vs. Jira | 0:00 - 2:30 (2.5 min) | Integrante 1 (Gestión / Arquitectura) |
-| **Bloque 2** | Demostración Operativa de Pruebas Unitarias y Cobertura (Jest) | 2:30 - 4:30 (2 min) | Integrante 2 (Pruebas Unitarias / Dominio) |
-| **Bloque 3** | Demostración de Pruebas Funcionales E2E y UI en Vivo (Playwright) | 4:30 - 7:30 (3 min) | Integrante 1 o 2 (Frontend / E2E) |
-| **Bloque 4** | Retos de Testing, Trabajo Futuro y Deuda Técnica | 7:30 - 9:30 (2 min) | Integrantes en conjunto (Cierre reflexivo) |
+> **Duración total:** 8 a 10 minutos  
+> **Participantes:** Estiven Cano Rendón & Manuela Miranda Puerta  
+> **Servidor local para la demo:** `http://localhost:3000` (Activo)
 
 ---
 
-## 🎬 Bloque 1: Introducción, Arquitectura y Gestión en Jira (2:30 min)
+## ⏱️ Estructura y División del Tiempo
 
-### Qué mostrar en pantalla:
-1. Diapositiva de portada o README con badges (`Jest 178 passed`, `Playwright 13 passed`, `CI passing`).
-2. Tablero de **Jira** del proyecto Smart Predict (`manuelamirandap2023.atlassian.net`) mostrando el sprint cerrado y las historias en **Finalizado**.
-3. Repositorio en GitHub mostrando la rama `develop` y los Pull Requests mergeados (#4, #6, #7, #8, #9, #10).
-
-### Guión a decir (puedes adaptarlo con tus palabras):
-> *"Buenas tardes profesor y compañeros. En este video presentamos el balance final y sustentación técnica del proyecto **Smart Predict**, una plataforma IoT para supervisión de presurización, detección temprana de anomalías, despacho georreferenciado de cuadrillas y cierre técnico auditado de órdenes de trabajo.*
->
-> *Para cumplir con los objetivos del curso de Ingeniería de Software II, trabajamos bajo metodología ágil estructurada en 4 sprints en Jira:*
-> * *En el **Sprint 1**, abordamos la ingesta de telemetría y el motor analítico de severidad con **HU-001** (SCRUM-5) y **HU-002** (SCRUM-6).*
-> * *En el **Sprint 2**, añadimos resiliencia con el Watchdog de 10 minutos para pérdida de señal (**HU-005**, SCRUM-25) y el algoritmo de despacho geográfico por cuadrante y menor distancia euclidiana (**HU-003**, SCRUM-7).*
-> * *En el **Sprint 3**, construimos el módulo de cierre auditado de 15 minutos con RBAC (**HU-004**, SCRUM-8) y las interfaces operativas SPA con App Shell estilo Linear (**HU-009**, **HU-010**, **HU-011**, **HU-012**).*
-> * *Y en el **Sprint 4 final**, consolidamos la API HTTP REST v1 (**HU-007**, SCRUM-34), la automatización de CI con GitHub Actions (**SCRUM-43**) y completamos los criterios de aceptación de auditoría en vivo (**SCRUM-54**).*
->
-> *Como podemos observar en nuestro tablero de Jira y en el historial de Pull Requests de GitHub, el **100% de las historias de usuario comprometidas para el release** fueron implementadas, testeadas e integradas exitosamente en la rama `develop`."*
-
----
-
-## 🧪 Bloque 2: Demostración de Pruebas Unitarias y Cobertura (2:00 min)
-
-### Qué mostrar en pantalla:
-Terminal dividida ejecutando el comando:
-```bash
-npm test -- --coverage
+```mermaid
+flowchart TD
+    subgraph PARTE_1 ["PARTE 1: ESTIVEN (~4 min)"]
+        E1["1. Introducción y Problema del Negocio"]
+        E2["2. Arquitectura y Reglas RN001 - RN005"]
+        E3["3. Tablero Jira: Sprints, Alcance y Deuda Técnica"]
+    end
+    subgraph PARTE_2 ["PARTE 2: MANUELA (~5-6 min)"]
+        M1["4. Arquitectura de Código y Pruebas Jest + Cobertura"]
+        M2["5. Retos Técnicos de Testing (Mocks 15 min, MC/DC, RBAC)"]
+        M3["6. Pruebas E2E en Playwright (13/13 en vivo)"]
+        M4["7. Demostración en Vivo de la UI Estilo Linear"]
+    end
+    PARTE_1 --> PARTE_2
 ```
 
-### Guión a decir:
-> *"A nivel de pruebas estructurales y unitarias, diseñamos una suite robusta en Jest con **178 pruebas automatizadas** distribuidas en **8 suites**, garantizando el desacoplamiento de la lógica de dominio respecto al framework de entrega.*
+---
+
+## 👤 PARTE 1: ESTIVEN CANO (~4:00 min)
+### *Introducción, Arquitectura, Gestión en Jira y Trabajo Futuro*
+
+### 1. Introducción General del Proyecto (1:00 min)
+* **Qué mostrar en pantalla:** Portada o [README.md](file:///Users/manuelamiranda/smart-predict-1/README.md) en GitHub con los badges en verde (`TypeScript`, `Node 22`, `Jest 178 passed`, `Playwright 13 passed`, `CI passing`).
+* **Qué decir:**
+> *"Buenas tardes profesor y compañeros. Mi nombre es Estiven Cano y junto a mi compañera Manuela Miranda les presentamos la sustentación final de nuestro proyecto de aula de Ingeniería de Software II: **Smart Predict**.*
 >
-> *(Ejecutar `npm test -- --coverage` en la terminal)*
+> ***Smart Predict** es una plataforma IoT orientada a la supervisión operativa de redes de distribución de fluidos y presurización. Su objetivo principal es resolver la falta de visibilidad en tiempo real ante fugas, sobrepresiones o fallas mecánicas.*
 >
-> *Al ejecutar la suite con reporte de cobertura podemos evidenciar:*
-> 1. *El módulo de **Telemetría** alcanza un **100% de cobertura** en sentencias, ramas y líneas, validando rangos físicos y parseo JSON estricto.*
-> 2. *El módulo de **Detección de Anomalías** tiene un **98.11% de cobertura**, evaluando los límites matemáticos del 10% para advertencia (`WARNING_L2`), 30% sostenido durante 3 ciclos consecutivos para alertas críticas (`CRITICAL_ALERT_L1`) y los casos de borde del Watchdog de 10 minutos.*
-> 3. *El módulo de **Enrutamiento** cuenta con **91.66% de cobertura**, con pruebas de condición compuesta MC/DC para selección de cuadrillas disponibles en el cuadrante.*
-> 4. *El módulo de **Cierre Auditado** alcanza un **79.41% de cobertura**, validando la ventana de estabilización matemática y las restricciones de seguridad RBAC.*
-> 5. *Y la suite de **Integración Continua** (`ci-workflow.test.ts`), que valida estáticamente la integridad sintáctica y los jobs del workflow de GitHub Actions.*
->
-> *Las 178 pruebas pasan limpiamente en menos de 2 segundos, lo que asegura retroalimentación inmediata durante el ciclo de desarrollo."*
+> *El sistema opera bajo 5 reglas de negocio estrictas:*
+> 1. *Validación de rangos físicos de telemetría (presión, temperatura y vibración).*
+> 2. *Clasificación matemática de anomalías respecto a 40 PSI nominales: Normal ($\le 10\%$), Advertencia ($> 10\%$ a $30\%$) y Alerta Crítica ($> 30\%$ sostenida durante 3 ciclos consecutivos).*
+> 3. *Watchdog de señal que declara `SIN_SEÑAL` si un sensor pasa más de 10 minutos sin emitir telemetría.*
+> 4. *Despacho geográfico automático a la cuadrilla disponible más cercana en el mismo cuadrante.*
+> 5. *Cierre técnico auditado que exige una ventana de estabilización ininterrumpida de 15 minutos en banda nominal, con control de acceso por roles (RBAC) para cierres forzados."*
 
 ---
 
-## 🖥️ Bloque 3: Demostración de Pruebas E2E y Funcionamiento de la UI (3:00 min)
-
-### Qué mostrar en pantalla:
-1. En la terminal, correr la suite de Playwright:
-```bash
-npx playwright test
-```
-2. Inmediatamente después, abrir el navegador en `http://localhost:3000` para mostrar la aplicación en vivo.
-
-### Guión a decir:
-> *"Para validar los criterios de aceptación funcionales desde la perspectiva del usuario final (caja negra), implementamos una suite E2E en Playwright compuesta por **13 escenarios de prueba automatizados** basados en el plan de pruebas RTF4 y la historia SCRUM-54.*
+### 2. Gestión y Alcance Logrado en Jira vs. GitHub (2:00 min)
+* **Qué mostrar en pantalla:**
+  1. Tablero de **Jira** (`manuelamirandap2023.atlassian.net`) mostrando el proyecto `SCRUM`, los Sprints y las tareas en estado **Finalizado**.
+  2. Pestaña de Pull Requests en GitHub con PR #4, #6, #7, #8, #9 y #10 mergeados en `develop`.
+* **Qué decir:**
+> *"Para garantizar una gestión ágil y trazable, organizamos el desarrollo a lo largo de **4 Sprints** en Jira:*
+> * *En el **Sprint 1**, implementamos la ingesta básica y el motor analítico con **HU-001** (`SCRUM-5`) y **HU-002** (`SCRUM-6`).*
+> * *En el **Sprint 2**, añadimos la resiliencia del Watchdog con **HU-005** (`SCRUM-25`) y el algoritmo de despacho territorial con **HU-003** (`SCRUM-7`).*
+> * *En el **Sprint 3**, construimos el módulo de cierre auditado con **HU-004** (`SCRUM-8`) y las 4 interfaces web operativas correspondientes a **HU-009**, **HU-010**, **HU-011** y **HU-012**.*
+> * *Y en el **Sprint 4 final**, incorporamos la API HTTP REST v1 con **HU-007** (`SCRUM-34`), el pipeline de Integración Continua con GitHub Actions (`SCRUM-43`) y el refinamiento de los criterios de aceptación del cierre auditado (`SCRUM-54`).*
 >
-> *(Correr `npx playwright test` en terminal y mostrar los 13 checks verdes)*
->
-> *Los 13 tests pasan al 100%, validando:*
-> * *Autenticación y manejo de errores (CPF-01 y CPF-03).*
-> * *Ingesta reactiva y clasificación visual de advertencia y crítico (CPF-05, CPF-11, CPF-13).*
-> * *Cierre conforme tras 15 minutos continuos y rechazo inmediato por inestabilidad técnica (CPF-21 y CPF-22).*
-> * *Seguridad RBAC y ocultamiento estricto del panel de cierre forzado en el DOM (CPF-23, CPF-25, SCRUM-54 CA4 y CA5).*
->
-> *(Cambiar al navegador en `http://localhost:3000`)*
->
-> *Veamos ahora la interfaz en vivo, diseñada con estética SaaS minimalista estilo Linear:*
-> 1. *En la pantalla de login observamos el canvas de 'Loops' dinámicos y usamos el acceso rápido como **Operador CCO**.*
-> 2. *Entramos a la Consola CCO con su sidebar colapsable, breadcrumbs contextuales y tarjetas de monitoreo con tipografía monoespaciada en cifras de presión.*
-> 3. *Desplegamos el **Drawer QA** lateral e inyectamos telemetría:*
->    - *Con `41.2 PSI` el sensor se mantiene en estado `NORMAL`.*
->    - *Con `47.0 PSI` cambia dinámicamente a color ámbar (`WARNING_L2`).*
->    - *Con 3 ciclos consecutivos de `60.0 PSI`, el sistema escala automáticamente a `CRITICAL_ALERT_L1` en rojo y notifica el despacho geográfico de la cuadrilla más cercana en el cuadrante.*
-> 4. *Iniciamos sesión como **Supervisor CCO** e ingresamos a la vista de **Cierre Auditado**:*
->    - *Vemos la cuenta regresiva en vivo de 15 minutos (`15:00` hacia `00:00`) y la tabla de lecturas registradas.*
->    - *Si simulamos la estabilización completa (30 muestras nominales), el botón 'Cerrar orden' se habilita conforme.*
->    - *Pero si inyectamos una muestra de `62.0 PSI` a los 13 minutos, el sistema detecta la inestabilidad inmediatamente, aborta el temporizador y regresa la orden al estado `EN_INTERVENCION`.*
->    - *Por último, el formulario de Cierre Forzado solo existe en el DOM para el Supervisor y bloquea la operación si la justificación está vacía.*
+> *Como se evidencia en Jira y en la lista de Pull Requests mergeados a `develop`, **el 100% de las historias de usuario comprometidas para el release del sistema fueron completadas y verificadas**."*
 
 ---
 
-## 🧠 Bloque 4: Retos de Testing, Trabajo Futuro y Deuda Técnica (2:00 min)
-
-### Qué mostrar en pantalla:
-Diapositiva o sección del README / Jira con la tabla de Retos y Deuda Técnica.
-
-### Guión a decir:
-> *"Para finalizar nuestra sustentación, queremos compartir el análisis reflexivo sobre los retos técnicos encontrados y la proyección futura del sistema:*
+### 3. Deuda Técnica y Trabajo Futuro en Jira (1:00 min)
+* **Qué mostrar en pantalla:** Vista del Backlog de Jira con los ítems pendientes futuros (`SCRUM-30`, `SCRUM-38`, `SCRUM-29`).
+* **Qué decir:**
+> *"Como parte del análisis reflexivo sobre la evolución del sistema, identificamos la siguiente deuda técnica y trabajo futuro debidamente registrado en nuestro backlog de Jira:*
+> 1. * **Protocolo IoT Streaming (HU-006 / `SCRUM-30`):** En este ciclo priorizamos la API REST HTTP v1; queda en backlog la conexión nativa a brokers MQTT para dispositivos de bajo consumo.*
+> 2. * **Notificaciones en Tiempo Real (HU-008 / `SCRUM-38`):** Migrar de renderizado reactivo a WebSockets bidireccionales y Web Push para la consola del CCO.*
+> 3. * **Refinamiento de Regla (`SCRUM-29`):** Analizar si golpes de ariete con desviaciones extremas mayores al 50% deben alertar inmediatamente sin esperar los 3 ciclos reglamentarios.*
+> 4. * **Persistencia:** Migrar los repositorios en memoria (`InMemoryRepository`) a una base de datos relacional y de series de tiempo como PostgreSQL con TimescaleDB.*
 >
-> ### 1. Principales Retos y Dificultades en Testing:
-> * **Simulación Temporal de 15 Minutos Continuos (Ventana de Estabilización):**
->   * *Reto:* Probar una regla que requiere 15 minutos de tiempo real (30 muestras cada 30 segundos) sin ralentizar la ejecución de las pruebas unitarias ni de Playwright.
->   * *Solución:* Implementamos mocks de temporizadores y un endpoint de prueba determinístico (`/simulate-stabilization`) que inyecta secuencias temporales compactas para validar tanto el camino feliz como el aborto por inestabilidad en milisegundos.
-> * **Aislamiento de Seguridad RBAC en el DOM:**
->   * *Reto:* Evitar vulnerabilidades de UI donde controles críticos (como el cierre forzado) estuvieran simplemente ocultos por CSS (`display: none`).
->   * *Solución:* Las pruebas de Playwright verifican explícitamente que los elementos protegidos no existan en el árbol DOM cuando el usuario autenticado tiene roles operativos como `OPERADOR_CCO` o `TECNICO_CAMPO`.
-> * **Condiciones Compuestas MC/DC en Despacho:**
->   * *Reto:* Probar todas las combinaciones lógicas de estado de cuadrilla (`AVAILABLE` vs ocupado), cuadrante (`mismo` vs diferente) y cálculo de distancias euclidianas.
->
-> ### 2. Trabajo Futuro y Deuda Técnica Identificada:
-> * **Protocolo de Ingesta IoT por Streaming (MQTT - SCRUM-30):** En esta versión priorizamos la API REST HTTP v1; queda en el backlog la integración de brokers MQTT nativos para dispositivos embebidos.
-> * **Notificaciones en Tiempo Real por WebSockets (SCRUM-38):** Migrar de eventos en DOM a WebSockets bidireccionales y notificaciones Push en navegador.
-> * **Persistencia en Base de Datos Relacional / Time Series:** Migrar los repositorios en memoria (`InMemoryRepository`) a motores como PostgreSQL con TimescaleDB para almacenamiento histórico masivo.
-> * **Pruebas No Funcionales:** Proyectar la incorporación de pruebas de carga con k6 o Artillery para validar la saturación de ingesta masiva de sensores concurrentes.
->
-> *Con esto demostramos un proyecto completamente alineado con la ingeniería de software moderna: arquitectura limpia, alta cobertura, trazabilidad estricta en Jira y una experiencia de usuario sólida. Muchas gracias."*
+> *A continuación, le doy la palabra a mi compañera Manuela Miranda, quien expondrá la arquitectura del código, la ejecución de las pruebas y la demostración de la interfaz en vivo."*
 
 ---
 
-## 📝 Plantilla para la Publicación en el Foro del Curso
+## 👩‍💻 PARTE 2: MANUELA MIRANDA (~5:00 a 6:00 min)
+### *Arquitectura del Código, Pruebas Estructurales/Funcionales y Demo UI*
 
-Al publicar en la plataforma de tu universidad, puedes usar este texto exacto:
+### 4. Arquitectura del Código y Pruebas Unitarias en Jest (1:30 min)
+* **Qué mostrar en pantalla:**
+  1. Árbol de carpetas en VS Code (`src/modules/telemetry`, `anomaly`, `routing`, `closure`, `server.ts`).
+  2. Terminal ejecutando:
+     ```bash
+     npm test -- --coverage
+     ```
+* **Qué decir:**
+> *"Muchas gracias, Estiven. Siguiendo con la parte técnica, en el código aplicamos una arquitectura limpia y modular mediante principios de puertos y adaptadores. Separamos estrictamente la lógica de dominio y los modelos en `src/modules` de la capa de entrega en Express.*
+>
+> *Para validar el comportamiento estructural del sistema, implementamos una suite en Jest con **178 pruebas unitarias e integración** distribuidas en **8 suites**.*
+>
+> *(Correr `npm test -- --coverage` en terminal y señalar la tabla)*
+>
+> *Como pueden observar en el reporte de cobertura en vivo:*
+> * *El módulo de **Telemetría** alcanza un **100% de cobertura** total.*
+> * *El motor de **Anomalías y Watchdog** alcanza un **98.11%** de cobertura de sentencias y 96.29% de ramas, validando las condiciones de frontera de 10% y 30%.*
+> * *El módulo de **Routing territorial** tiene un **91.66%**, cubriendo exhaustivamente los criterios de despacho.*
+> * *Y el módulo de **Cierre Auditado** alcanza un **79.41%**, cubriendo la ventana matemática de estabilización y el control de acceso RBAC.*
+>
+> *Todas las 178 pruebas se ejecutan en 1.4 segundos, permitiendo una retroalimentación inmediata en el pipeline de CI."*
 
-```markdown
-Estimado profesor y compañeros,
+---
 
-Compartimos la entrega final del proyecto Smart Predict correspondiente al curso de Ingeniería de Software II:
+### 5. Retos Técnicos del Testing y Pruebas E2E en Playwright (1:30 min)
+* **Qué mostrar en pantalla:**
+  1. Terminal ejecutando:
+     ```bash
+     npx playwright test
+     ```
+* **Qué decir:**
+> *"A nivel de diseño de pruebas, enfrentamos 3 retos técnicos fundamentales:*
+> 1. * **Simulación de la ventana de 15 minutos:** No era viable esperar 15 minutos de tiempo real en cada ejecución. Lo resolvimos implementando un servicio determinístico de simulación que inyecta secuencias temporales compactas para validar los 15 minutos y las 30 muestras en milisegundos.*
+> 2. * **Pruebas de condición compuesta MC/DC:** En el algoritmo de despacho evaluamos combinaciones múltiples de cuadrantes, estado de la cuadrilla y distancias euclidianas para garantizar que nunca se asigne personal ocupado.*
+> 3. * **Aislamiento RBAC a nivel DOM:** Nos aseguramos de que los controles restringidos (como el Cierre Forzado) no estuvieran simplemente ocultos por CSS, sino que no fueran renderizados en el DOM para usuarios no autorizados.*
+>
+> *Para verificar estos escenarios de extremo a extremo y en caja negra, construimos una suite en Playwright con **13 pruebas funcionales**.*
+>
+> *(Mostrar los 13 checks verdes en la terminal)*
+>
+> *Los 13 tests pasan al 100%, cubriendo los casos de prueba del plan RTF4 y los criterios de aceptación de SCRUM-54."*
 
-1. Enlace al video de sustentación: [INSERTAR ENLACE DE YOUTUBE / LOOM / DRIVE]
-2. Enlace al repositorio GitHub (rama develop): https://github.com/manuelamp11/smart-predict
-3. Enlace al tablero y proyecto en Jira: https://manuelamirandap2023.atlassian.net/jira/software/projects/SCRUM/boards/1
+---
 
-Resumen de resultados técnicos:
-- Pruebas Unitarias / Integración (Jest): 8 suites, 178 pruebas aprobadas (100% pasando).
-- Cobertura de lógica de negocio: Telemetría 100%, Anomalías 98.11%, Routing 91.66%, Closure 79.41%.
-- Pruebas Funcionales E2E (Playwright): 13 pruebas de caja negra aprobadas (RTF4 y SCRUM-54).
-- Pipeline CI con GitHub Actions (.github/workflows/ci.yml).
-- UI SPA interactiva con diseño SaaS estilo Linear y control RBAC.
+### 6. Demostración en Vivo de la Interfaz Web SaaS (2:30 min)
+* **Qué mostrar en pantalla:** Navegador en **`http://localhost:3000`**.
+* **Qué hacer y decir:**
 
-Integrantes del equipo:
-- Manuela Miranda Puerta
-- Estiven Cano Rendón
-```
+#### Paso 1: Login con Estética Linear
+> *(En la pantalla de Login)*  
+> *"Aquí tenemos la aplicación en vivo, rediseñada con la estética minimalista de **Linear**. Observamos el canvas de anillos y ondas de flujo animadas a 60 fps. Para agilizar la demostración, incorporamos botones de acceso rápido por rol. Ingresamos primero como **Operador CCO**."*  
+> *(Hacer clic en 'Operador')*
+
+#### Paso 2: Consola CCO y Drawer QA
+> *(En la Consola CCO)*  
+> *"En la Consola CCO contamos con un App Shell con sidebar colapsable, breadcrumbs contextuales y tarjetas de monitoreo que usan tipografía JetBrains Mono para los valores telemétricos.*
+>
+> *Abrimos el **Drawer QA** lateral para inyectar telemetría en vivo:*
+> 1. *Inyectamos una lectura nominal de **41.2 PSI**: el sensor se mantiene en estado `NORMAL`.*
+> 2. *Inyectamos una lectura de **47.0 PSI**: el sistema detecta la desviación mayor al 10% y actualiza reactivamente a estado `WARNING_L2` con color ámbar.*
+> 3. *Inyectamos **3 ciclos consecutivos de 60.0 PSI**: se cumple la racha sostenida mayor al 30%, escalando inmediatamente a `CRITICAL_ALERT_L1` en rojo y despachando automáticamente a la cuadrilla técnica disponible más cercana en el cuadrante."*
+
+#### Paso 3: Cierre Técnico Auditado (Rol Supervisor)
+> *(Cerrar sesión e iniciar como 'Supervisor', luego ir a 'Cierre Auditado')*  
+> *"Ahora cerramos sesión e ingresamos con el rol **Supervisor CCO** hacia la pantalla de Cierre Auditado:*
+> 1. *Observamos la **cuenta regresiva en vivo** de los 15 minutos (`15:00` $\to$ `00:00`) y la tabla de muestras de auditoría en tiempo real.*
+> 2. *Simulamos la estabilización completa de las 30 muestras en banda nominal: el botón **'Cerrar orden'** se habilita dinámicamente y permite el cierre conforme.*
+> 3. *Si durante la auditoría inyectamos una lectura inestable de **62.0 PSI**, el sistema inmediatamente detecta la inestabilidad técnica, aborta la auditoría y regresa la orden al estado `EN_INTERVENCION`.*
+> 4. *Finalmente, el panel de **Cierre Forzado** solo está montado en el DOM para el rol Supervisor. Si intentamos confirmar sin justificación técnica, el sistema bloquea la acción exigiendo la justificación obligatoria.*
+>
+> *Con esto demostramos un sistema robusto, completamente testeado en todas sus capas y listo para su operación. Muchas gracias."*
